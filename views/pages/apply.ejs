@@ -9,7 +9,8 @@
   <meta name="description" content="Submit your application for <%= job.title %> at <%= job.company.name %>.">
   <title>Apply — <%= job.title %> — Heuristic</title>
   <link rel="stylesheet" href="<%= basePath %>/css/main.css">
-  <script src="<%= basePath %>/js/site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js" defer></script>
+<script type="module" src="<%= basePath %>/js/main.js"></script>
 </head>
 <body class="page page--apply">
   <%- include('../partials/header') %>

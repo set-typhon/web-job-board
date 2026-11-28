@@ -1,0 +1,253 @@
+{
+  "jobs": [
+    {
+      "id": "job-001",
+      "title": "Frontend Developer",
+      "department": "Engineering",
+      "company": {
+        "name": "Cloudflare",
+        "logo": "assets/images/company-cloudflare.png"
+      },
+      "location": "Remote",
+      "workplace": "Remote",
+      "employmentType": "Full-time",
+      "salary": "$3000 - $4500",
+      "reportingTo": "Frontend Engineering Manager",
+      "datePosted": "2026-11-07",
+      "isFeatured": true,
+      "isSaved": false,
+      "tags": [
+        "JavaScript",
+        "React",
+        "TypeScript"
+      ],
+      "description": "Cloudflare is looking for a Frontend Developer to build fast, reliable, and accessible web interfaces used by millions of users worldwide.",
+      "responsibilities": [
+        "Develop modern, responsive web applications using React and TypeScript",
+        "Optimize frontend performance, accessibility, and cross-browser compatibility",
+        "Collaborate closely with product designers and backend engineers"
+      ],
+      "qualifications": [
+        "2+ years of experience with modern JavaScript (ES6+) and TypeScript",
+        "Strong knowledge of semantic HTML5, CSS3, and responsive layouts",
+        "Experience with React and REST/GraphQL APIs"
+      ],
+      "preferredQualifications": [
+        "Experience with web performance profiling and core web vitals",
+        "Familiarity with edge computing or CDN concepts"
+      ]
+    },
+    {
+      "id": "job-002",
+      "title": "Backend Developer",
+      "department": "Engineering",
+      "company": {
+        "name": "Wise",
+        "logo": "assets/images/company-wise.png"
+      },
+      "location": "London, United Kingdom",
+      "workplace": "Hybrid",
+      "employmentType": "Full-time",
+      "salary": "$4000 - $6000",
+      "reportingTo": "Tech Lead, Payments Core",
+      "datePosted": "2026-11-10",
+      "isFeatured": true,
+      "isSaved": true,
+      "tags": [
+        "Node.js",
+        "Python",
+        "SQL"
+      ],
+      "description": "Join Wise to build scalable, high-throughput financial services that make international money transfers instant, transparent, and cheap.",
+      "responsibilities": [
+        "Design and maintain resilient microservices in Node.js and Python",
+        "Write clean, well-tested code and optimize relational database queries",
+        "Participate in architecture reviews and on-call rotations"
+      ],
+      "qualifications": [
+        "3+ years of backend development experience with Node.js or Python",
+        "Solid understanding of SQL databases, transactions, and indexing",
+        "Experience building and documenting RESTful APIs"
+      ],
+      "preferredQualifications": [
+        "Experience in fintech, banking, or high-load distributed systems",
+        "Knowledge of Docker and Kubernetes"
+      ]
+    },
+    {
+      "id": "job-003",
+      "title": "Product Designer",
+      "department": "Design",
+      "company": {
+        "name": "Wise",
+        "logo": "assets/images/company-wise.png"
+      },
+      "location": "Tallinn, Estonia",
+      "workplace": "Hybrid",
+      "employmentType": "Full-time",
+      "salary": "$3500 - $5000",
+      "reportingTo": "Head of Design Systems",
+      "datePosted": "2026-11-14",
+      "isFeatured": true,
+      "isSaved": false,
+      "tags": [
+        "Figma",
+        "Design Systems",
+        "UX Research"
+      ],
+      "description": "Shape intuitive financial experiences for millions of international customers across web and mobile platforms.",
+      "responsibilities": [
+        "Design end-to-end user flows, wireframes, and interactive prototypes",
+        "Contribute components and accessibility guidelines to the shared design system",
+        "Conduct usability testing and iterate based on customer feedback"
+      ],
+      "qualifications": [
+        "2+ years of product design experience in SaaS or fintech",
+        "Strong portfolio demonstrating user-centered problem solving",
+        "Expert proficiency in Figma and component-based UI design"
+      ],
+      "preferredQualifications": [
+        "Basic understanding of HTML, CSS, and frontend constraints"
+      ]
+    },
+    {
+      "id": "job-004",
+      "title": "Security Engineer",
+      "department": "Engineering",
+      "company": {
+        "name": "Cloudflare",
+        "logo": "assets/images/company-cloudflare.png"
+      },
+      "location": "Austin, United States",
+      "workplace": "On-site",
+      "employmentType": "Full-time",
+      "salary": "$5000 - $7200",
+      "reportingTo": "Director of Infrastructure Security",
+      "datePosted": "2026-11-16",
+      "isFeatured": true,
+      "isSaved": false,
+      "tags": [
+        "Zero Trust",
+        "Cryptography",
+        "Go"
+      ],
+      "description": "Protect global internet infrastructure by researching emerging threats and hardening distributed edge services.",
+      "responsibilities": [
+        "Perform threat modeling and security reviews for new edge protocols",
+        "Build automated vulnerability detection and incident response tooling",
+        "Collaborate with engineering teams to remediate security findings"
+      ],
+      "qualifications": [
+        "3+ years in application or infrastructure security engineering",
+        "Hands-on experience with Go, Rust, or Python",
+        "Deep understanding of TLS, DNS, and network protocols"
+      ],
+      "preferredQualifications": [
+        "Experience participating in bug bounty triage or red-team exercises"
+      ]
+    },
+    {
+      "id": "job-005",
+      "title": "Junior Frontend Intern",
+      "department": "Engineering",
+      "company": {
+        "name": "Cloudflare",
+        "logo": "assets/images/company-cloudflare.png"
+      },
+      "location": "Remote",
+      "workplace": "Remote",
+      "employmentType": "Internship",
+      "salary": "$1500 - $2000",
+      "reportingTo": "Senior UI Engineer",
+      "datePosted": "2026-11-18",
+      "isFeatured": false,
+      "isSaved": false,
+      "tags": [
+        "HTML",
+        "SCSS",
+        "JavaScript"
+      ],
+      "description": "Kickstart your engineering career by building dashboard widgets and improving accessibility across customer portals.",
+      "responsibilities": [
+        "Implement responsive UI components using semantic HTML, SCSS, and ES modules",
+        "Write unit tests and fix layout bugs across modern browsers",
+        "Pair-program with senior engineers on production features"
+      ],
+      "qualifications": [
+        "Strong grasp of JavaScript (ES6+), DOM API, and CSS Grid/Flexbox",
+        "Familiarity with Git and modern web development workflows"
+      ],
+      "preferredQualifications": [
+        "Personal or academic web projects deployed on GitHub Pages"
+      ]
+    },
+    {
+      "id": "job-006",
+      "title": "Data Analyst (Contract)",
+      "department": "Data",
+      "company": {
+        "name": "Wise",
+        "logo": "assets/images/company-wise.png"
+      },
+      "location": "Remote",
+      "workplace": "Remote",
+      "employmentType": "Contract",
+      "salary": "$3200 - $4400",
+      "reportingTo": "Lead Product Analyst",
+      "datePosted": "2026-11-20",
+      "isFeatured": true,
+      "isSaved": false,
+      "tags": [
+        "SQL",
+        "Python",
+        "Analytics"
+      ],
+      "description": "Analyze cross-border payment funnels and uncover actionable insights to reduce transfer friction.",
+      "responsibilities": [
+        "Build SQL pipelines and dashboards tracking conversion and retention",
+        "Design and evaluate A/B experiments with product managers",
+        "Present data-driven recommendations to leadership"
+      ],
+      "qualifications": [
+        "2+ years in product or business data analysis",
+        "Advanced SQL skills and experience with Python or R"
+      ],
+      "preferredQualifications": [
+        "Experience with Snowflake, dbt, or Looker"
+      ]
+    }
+  ],
+  "companies": [
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "logo": "assets/images/company-cloudflare.png",
+      "description": "Cloudflare builds a global cloud network designed to make everything connected to the Internet secure, private, fast, and reliable.",
+      "founded": "2009",
+      "size": "3,500+ employees",
+      "industry": "Internet Software & Services",
+      "tags": [
+        "Enterprise software",
+        "Cybersecurity",
+        "SaaS"
+      ],
+      "website": "https://www.cloudflare.com/"
+    },
+    {
+      "id": "wise",
+      "name": "Wise",
+      "logo": "assets/images/company-wise.png",
+      "description": "Wise is a global technology company building the best way to move and manage the world's money with instant, transparent transfers.",
+      "founded": "2011",
+      "size": "5,000+ employees",
+      "industry": "Fintech & Financial Services",
+      "tags": [
+        "Fintech",
+        "Enterprise software",
+        "Payments"
+      ],
+      "website": "https://wise.com/"
+    }
+  ],
+  "applications": []
+}
