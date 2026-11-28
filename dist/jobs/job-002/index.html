@@ -2,19 +2,31 @@
 <html lang="en" data-locale="en">
 <head>
   <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Backend Developer at Wise — job details and requirements.">
   <title>Backend Developer — Heuristic</title>
   <link rel="stylesheet" href="../../css/main.css">
-  <script src="../../js/site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js" defer></script>
+<script type="module" src="../../js/main.js"></script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"JobPosting","title":"Backend Developer","description":"Join Wise to build scalable, high-throughput financial services that make international money transfers instant, transparent, and cheap.","datePosted":"2026-11-10","employmentType":"Full-time","hiringOrganization":{"@type":"Organization","name":"Wise"},"jobLocation":{"@type":"Place","address":"London, United Kingdom"}}
   </script>
 </head>
 <body class="page page--job-details">
-  <header class="site-header" data-i18n="site-header">
+  <header class="site-header">
   <div class="site-header__inner">
-    <a class="site-header__brand" href="../../" aria-label="Heuristic home" data-i18n="brand.name">Heuristic</a>
+    <a class="site-header__brand" href="../../" aria-label="Heuristic home">
+  <img
+    class="site-header__logo"
+    src="../../assets/images/logo.png"
+    alt="Heuristic"
+    width="124"
+    height="28"
+  >
+</a>
 
     <button
       class="site-header__menu-toggle"
@@ -39,6 +51,11 @@
         <li class="site-nav__item"><a class="site-nav__link site-nav__link--button" href="../../jobs" data-i18n="navigation.getStarted">Get started</a></li>
       </ul>
     </nav>
+
+    <div class="lang-switcher" role="group" aria-label="Language switcher">
+      <button type="button" class="lang-switcher__btn" data-lang-btn="en" aria-pressed="true">EN</button>
+      <button type="button" class="lang-switcher__btn" data-lang-btn="uk" aria-pressed="false">UA</button>
+    </div>
   </div>
 </header>
 
@@ -227,17 +244,15 @@
   </main>
 
   <footer class="site-footer" id="site-footer">
-  <picture class="site-footer__picture">
+<picture class="site-footer__picture">
     <source
-      media="(max-width: 48rem)"
-      srcset="../../assets/images/footer-city-mobile.webp 720w"
+      media="(min-width: 48rem)"
+      srcset="../../assets/images/footer-city.webp 914w"
       sizes="100vw"
     >
     <img
       class="site-footer__image"
       src="../../assets/images/footer-city.webp"
-      srcset="../../assets/images/footer-city.webp 914w"
-      sizes="100vw"
       alt=""
       loading="lazy"
     >
@@ -300,13 +315,15 @@
   </div>
 
   <div class="site-footer__bottom">
-    <a class="site-footer__brand" href="../../" aria-label="Heuristic home">Heuristic</a>
+    <a class="site-footer__brand" href="../../" aria-label="Heuristic home">
+  <img class="site-footer__logo" src="../../assets/images/logo_white.png" alt="Heuristic" width="100" height="20" loading="lazy">
+</a>
     <p class="site-footer__copyright">© 2026 All Rights Reserved</p>
-    <nav class="social-links" aria-label="Social media">
-      <a class="social-links__link" href="https://twitter.com/" aria-label="Heuristic on Twitter">Twitter</a>
-      <a class="social-links__link" href="https://www.instagram.com/" aria-label="Heuristic on Instagram">Instagram</a>
-      <a class="social-links__link" href="https://www.facebook.com/" aria-label="Heuristic on Facebook">Facebook</a>
-      <a class="social-links__link" href="https://www.linkedin.com/" aria-label="Heuristic on LinkedIn">Linkedin</a>
+  <nav class="social-links" aria-label="Social media">
+      <a class="social-links__link" href="https://twitter.com/" aria-label="Twitter"><img class="social-links__icon" src="../../assets/images/Twitter.png" alt="" width="16" height="16" loading="lazy"></a>
+      <a class="social-links__link" href="https://instagram.com/" aria-label="Instagram"><img class="social-links__icon" src="../../assets/images/Instagram.png" alt="" width="16" height="16" loading="lazy"></a>
+      <a class="social-links__link" href="https://facebook.com/" aria-label="Facebook"><img class="social-links__icon" src="../../assets/images/Facebook.png" alt="" width="16" height="16" loading="lazy"></a>
+      <a class="social-links__link" href="https://linkedin.com/" aria-label="LinkedIn"><img class="social-links__icon" src="../../assets/images/LinkedIn.png" alt="" width="16" height="16" loading="lazy"></a>
     </nav>
   </div>
 </footer>

@@ -2,16 +2,28 @@
 <html lang="en" data-locale="en">
 <head>
   <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore technology jobs at ambitious startups with Heuristic.">
   <title>Heuristic — Find your next startup job</title>
   <link rel="stylesheet" href="./css/main.css">
-  <script src="./js/site.js" defer></script>
+ <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js" defer></script>
+<script type="module" src="./js/main.js"></script>
 </head>
 <body class="page page--home">
-  <header class="site-header" data-i18n="site-header">
+  <header class="site-header">
   <div class="site-header__inner">
-    <a class="site-header__brand" href="./" aria-label="Heuristic home" data-i18n="brand.name">Heuristic</a>
+    <a class="site-header__brand" href="./" aria-label="Heuristic home">
+  <img
+    class="site-header__logo"
+    src="./assets/images/logo.png"
+    alt="Heuristic"
+    width="124"
+    height="28"
+  >
+</a>
 
     <button
       class="site-header__menu-toggle"
@@ -36,6 +48,11 @@
         <li class="site-nav__item"><a class="site-nav__link site-nav__link--button" href="./jobs" data-i18n="navigation.getStarted">Get started</a></li>
       </ul>
     </nav>
+
+    <div class="lang-switcher" role="group" aria-label="Language switcher">
+      <button type="button" class="lang-switcher__btn" data-lang-btn="en" aria-pressed="true">EN</button>
+      <button type="button" class="lang-switcher__btn" data-lang-btn="uk" aria-pressed="false">UA</button>
+    </div>
   </div>
 </header>
 
@@ -44,7 +61,7 @@
       <picture class="home-hero__picture">
         <source
           media="(max-width: 48rem)"
-          srcset="./assets/images/hero-office-mobile.webp 480w"
+          srcset="./assets/images/hero-office.webp 480w"
           sizes="100vw"
         >
         <img
@@ -56,8 +73,12 @@
           fetchpriority="high"
         >
       </picture>
-      <article class="home-hero__content">
-        <h1 class="home-hero__title" id="home-hero-title" data-i18n="home.heroTitle">Your future is bright with Heuristic</h1>
+      <article class="home-hero__content u-animate-fade">
+        <h1 class="home-hero__title">
+  <span class="home-hero__line">Your future is</span>
+  <span class="home-hero__line">bright with</span>
+  <span class="home-hero__brand">Heuristic</span>
+</h1>
         <p class="home-hero__description" data-i18n="home.heroDescription">Over the last few decades, tech startups have achieved unbelievable things, changing the lives of everyone involved as well as millions of people across the globe in the process. At Heuristic, we think startups are one of the greatest forms of giving people true meaning in their lives while making the world a better place. We see a world where people get to work on things that they are passionate about while solving real and challenging problems. Our mission is to help people find truly meaningful work where they can have an impact and take part in building something new for the group.</p>
       </article>
     </section>
@@ -121,37 +142,72 @@
     </section>
 
     <section class="home-categories" aria-labelledby="home-categories-title">
-      <header class="section-heading">
-        <h2 class="section-heading__title" id="home-categories-title" data-i18n="home.categoriesTitle">Explore by category</h2>
-      </header>
-      <div class="category-grid">
-        <article class="category-card">
-          <h3 class="category-card__title"><a href="./jobs?category=SaaS"><span class="category-card__icon" aria-hidden="true">*</span><span data-i18n="category.saas">SaaS</span></a></h3>
-          <p class="category-card__description">Sample category description.</p>
-        </article>
-        <article class="category-card">
-          <h3 class="category-card__title"><a href="./jobs?category=Artificial%20Intelligence"><span class="category-card__icon" aria-hidden="true">*</span><span data-i18n="category.ai">Artificial Intelligence</span></a></h3>
-          <p class="category-card__description">Sample category description.</p>
-        </article>
-        <article class="category-card">
-          <h3 class="category-card__title"><a href="./jobs?category=Enterprise%20Software"><span class="category-card__icon" aria-hidden="true">*</span><span data-i18n="category.enterprise">Enterprise Software</span></a></h3>
-          <p class="category-card__description">Sample category description.</p>
-        </article>
-        <article class="category-card">
-          <h3 class="category-card__title"><a href="./jobs?category=E-commerce"><span class="category-card__icon" aria-hidden="true">*</span><span data-i18n="category.ecommerce">E-commerce</span></a></h3>
-          <p class="category-card__description">Sample category description.</p>
-        </article>
-        <article class="category-card">
-          <h3 class="category-card__title"><a href="./jobs?category=Fintech"><span class="category-card__icon" aria-hidden="true">*</span><span data-i18n="category.fintech">Fintech</span></a></h3>
-          <p class="category-card__description">Sample category description.</p>
-        </article>
-        <article class="category-card">
-          <h3 class="category-card__title"><a href="./jobs?category=Manufacturing"><span class="category-card__icon" aria-hidden="true">*</span><span data-i18n="category.manufacturing">Manufacturing</span></a></h3>
-          <p class="category-card__description">Sample category description.</p>
-        </article>
-      </div>
-      <a class="home-categories__more" href="./jobs" data-i18n="home.exploreMore">Explore more</a>
-    </section>
+  <header class="section-heading">
+    <h2 class="section-heading__title" id="home-categories-title" data-i18n="home.categoriesTitle">Explore by category</h2>
+  </header>
+  <div class="category-grid">
+    <article class="category-card">
+      <h3 class="category-card__title">
+        <a href="./jobs?category=SaaS">
+          <img class="category-card__icon" src="./assets/images/icon-saas.png" alt="" width="24" height="24" aria-hidden="true" loading="lazy">
+          <span data-i18n="category.saas">SaaS</span>
+        </a>
+      </h3>
+      <p class="category-card__description">SaaS provides software applications over the Internet on a subscription basis, eliminating the need for local installation and management. It is commonly used in customer relationship management (CRM), project management, and collaboration tools.</p>
+    </article>
+
+    <article class="category-card">
+      <h3 class="category-card__title">
+        <a href="./jobs?category=Artificial%20Intelligence">
+          <img class="category-card__icon" src="./assets/images/icon-ai.png" alt="" width="24" height="24" aria-hidden="true" loading="lazy">
+          <span data-i18n="category.ai">Artificial Intelligence</span>
+        </a>
+      </h3>
+      <p class="category-card__description">Artificial intelligence (AI) job descriptions vary. Yet, all AI professionals work with data to develop highly advanced systems and improve operations. Discover more about AI job descriptions to see if one matches your goals.</p>
+    </article>
+
+    <article class="category-card">
+      <h3 class="category-card__title">
+        <a href="./jobs?category=Enterprise%20Software">
+          <img class="category-card__icon" src="./assets/images/icon-enterprise.png" alt="" width="24" height="24" aria-hidden="true" loading="lazy">
+          <span data-i18n="category.enterprise">Enterprise Software</span>
+        </a>
+      </h3>
+      <p class="category-card__description">Enterprise software, or enterprise application software, is computer software used by organizations rather than individual users. Common types of enterprise software include contact centre software, business intelligence, enterprise communication.</p>
+    </article>
+
+    <article class="category-card">
+      <h3 class="category-card__title">
+        <a href="./jobs?category=E-commerce">
+          <img class="category-card__icon" src="./assets/images/icon-ecommerce.png" alt="" width="24" height="24" aria-hidden="true" loading="lazy">
+          <span data-i18n="category.ecommerce">E-commerce</span>
+        </a>
+      </h3>
+      <p class="category-card__description">E-commerce is the digital process of buying and selling goods and services over the Internet using electronic platforms. Enables online buying and selling Uses websites, apps, and digital platforms</p>
+    </article>
+
+    <article class="category-card">
+      <h3 class="category-card__title">
+        <a href="./jobs?category=Fintech">
+          <img class="category-card__icon" src="./assets/images/icon-fintech.png" alt="" width="24" height="24" aria-hidden="true" loading="lazy">
+          <span data-i18n="category.fintech">Fintech</span>
+        </a>
+      </h3>
+      <p class="category-card__description">Fintech refers to digital tools and technology used to deliver financial products and services. Common fintech categories include digital banking, payments, investing services, and online lending.</p>
+    </article>
+
+    <article class="category-card">
+      <h3 class="category-card__title">
+        <a href="./jobs?category=Manufacturing">
+          <img class="category-card__icon" src="./assets/images/icon-manufacturing.png" alt="" width="24" height="24" aria-hidden="true" loading="lazy">
+          <span data-i18n="category.manufacturing">Manufacturing</span>
+        </a>
+      </h3>
+      <p class="category-card__description">Digital transformation drives manufacturing success. According to recent survey data, 80% of manufacturing companies surveyed implement new technologies for supply chain optimization, business intelligence and production line planning.</p>
+    </article>
+  </div>
+  <a class="home-categories__more" href="./jobs" data-i18n="home.exploreMore">Explore more</a>
+</section>
 
     <section class="home-featured-jobs" aria-labelledby="home-featured-title">
       <header class="section-heading">
@@ -159,135 +215,97 @@
       </header>
       <div class="job-list job-list--featured">
         
-          <article class="job-card">
-  <div class="job-card__header">
+          <article
+  class="job-card u-animate-slide"
+  data-id="job-001"
+  data-department="Engineering"
+  data-workplace="Remote"
+  data-type="Full-time"
+  data-salary="$3000 - $4500"
+  data-tags="JavaScript,React,TypeScript"
+>
+  <div class="job-card__main">
     <img
       class="job-card__logo"
       src="./assets/images/company-cloudflare.png"
       alt="Cloudflare logo"
+      width="52"
+      height="52"
       loading="lazy"
     >
-
-    <div class="job-card__company-info">
+    <div class="job-card__info">
       <h3 class="job-card__title">
-        Frontend Developer
+        <a href="./jobs/job-001">Frontend Developer</a>
       </h3>
-
-      <p class="job-card__company">
-        Cloudflare
+      <p class="job-card__meta">
+        <span>Cloudflare</span>
+        <span class="job-card__dot" aria-hidden="true">&bull;</span>
+        <span>Remote</span>
+        <span class="job-card__dot" aria-hidden="true">&bull;</span>
+        <span>Full-time</span>
       </p>
     </div>
   </div>
 
-  <div class="job-card__details">
-    <span class="job-card__location">
-      Remote
-    </span>
-
-    <span class="job-card__employment">
-      Full-time
-    </span>
-
-    
-      <span class="job-card__salary">
-        $3000 - $4500
-      </span>
-    
-  </div>
-
-  
-    <ul class="job-card__tags" aria-label="Required skills">
-      
-        <li class="job-card__tag">
-          JavaScript
-        </li>
-      
-        <li class="job-card__tag">
-          React
-        </li>
-      
-        <li class="job-card__tag">
-          TypeScript
-        </li>
-      
-    </ul>
-  
-
-  <div class="job-card__footer">
-    <a
-      href="./jobs/job-001"
-      class="job-card__link"
-      aria-label="View details for Frontend Developer"
-      data-i18n="jobs.viewDetails"
+  <div class="job-card__actions">
+    <button
+      class="job-card__save"
+      type="button"
+      aria-label="Save job"
+      aria-pressed="false"
     >
-      View details
-    </a>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+      </svg>
+    </button>
+    <a class="job-card__apply" href="./jobs/job-001">Apply</a>
   </div>
 </article>
         
-          <article class="job-card">
-  <div class="job-card__header">
+          <article
+  class="job-card u-animate-slide"
+  data-id="job-002"
+  data-department="Engineering"
+  data-workplace="Hybrid"
+  data-type="Full-time"
+  data-salary="$4000 - $6000"
+  data-tags="Node.js,Python,SQL"
+>
+  <div class="job-card__main">
     <img
       class="job-card__logo"
       src="./assets/images/company-wise.png"
       alt="Wise logo"
+      width="52"
+      height="52"
       loading="lazy"
     >
-
-    <div class="job-card__company-info">
+    <div class="job-card__info">
       <h3 class="job-card__title">
-        Backend Developer
+        <a href="./jobs/job-002">Backend Developer</a>
       </h3>
-
-      <p class="job-card__company">
-        Wise
+      <p class="job-card__meta">
+        <span>Wise</span>
+        <span class="job-card__dot" aria-hidden="true">&bull;</span>
+        <span>London, United Kingdom</span>
+        <span class="job-card__dot" aria-hidden="true">&bull;</span>
+        <span>Full-time</span>
       </p>
     </div>
   </div>
 
-  <div class="job-card__details">
-    <span class="job-card__location">
-      London, United Kingdom
-    </span>
-
-    <span class="job-card__employment">
-      Full-time
-    </span>
-
-    
-      <span class="job-card__salary">
-        $4000 - $6000
-      </span>
-    
-  </div>
-
-  
-    <ul class="job-card__tags" aria-label="Required skills">
-      
-        <li class="job-card__tag">
-          Node.js
-        </li>
-      
-        <li class="job-card__tag">
-          Python
-        </li>
-      
-        <li class="job-card__tag">
-          SQL
-        </li>
-      
-    </ul>
-  
-
-  <div class="job-card__footer">
-    <a
-      href="./jobs/job-002"
-      class="job-card__link"
-      aria-label="View details for Backend Developer"
-      data-i18n="jobs.viewDetails"
+  <div class="job-card__actions">
+    <button
+      class="job-card__save"
+      type="button"
+      aria-label="Save job"
+      aria-pressed="false"
     >
-      View details
-    </a>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+      </svg>
+    </button>
+    <a class="job-card__apply" href="./jobs/job-002">Apply</a>
   </div>
 </article>
         
@@ -317,23 +335,25 @@
       </figure>
     </section>
 
-    <section class="home-benefits" aria-labelledby="home-benefits-title">
+  <section class="home-benefits" aria-labelledby="home-benefits-title">
       <header class="section-heading">
         <h2 class="section-heading__title" id="home-benefits-title" data-i18n="home.benefitsTitle">Why Choose Us?</h2>
       </header>
       <div class="benefit-grid">
-        <article class="benefit-card">
-          <span class="benefit-card__icon" aria-hidden="true">⌂</span>
+        <article class="benefit-card u-animate-appear">
+          <img class="benefit-card__icon" src="./assets/images/icon-potential.png" alt="" aria-hidden="true" loading="lazy">
           <h3 class="benefit-card__title" data-i18n="home.benefitPotential">Potential</h3>
           <p class="benefit-card__description">Whether you are looking for a job or to advertise your startup, you will work through essential steps and projects.</p>
         </article>
-        <article class="benefit-card">
-          <span class="benefit-card__icon" aria-hidden="true">⚑</span>
+
+        <article class="benefit-card u-animate-appear">
+          <img class="benefit-card__icon" src="./assets/images/icon-design.png" alt="" aria-hidden="true" loading="lazy">
           <h3 class="benefit-card__title" data-i18n="home.benefitDesign">Design</h3>
           <p class="benefit-card__description">Our system is designed solely to bring you success in your career or project.</p>
         </article>
-        <article class="benefit-card">
-          <span class="benefit-card__icon" aria-hidden="true">ⓧ</span>
+
+        <article class="benefit-card u-animate-appear">
+          <img class="benefit-card__icon" src="./assets/images/icon-marketing.png" alt="" aria-hidden="true" loading="lazy">
           <h3 class="benefit-card__title" data-i18n="home.benefitMarketing">Marketing</h3>
           <p class="benefit-card__description">Strong consultation, professional photos and a sophisticated digital marketing plan are necessary for every lasting modern-day business.</p>
         </article>
@@ -342,17 +362,15 @@
   </main>
 
   <footer class="site-footer" id="site-footer">
-  <picture class="site-footer__picture">
+<picture class="site-footer__picture">
     <source
-      media="(max-width: 48rem)"
-      srcset="./assets/images/footer-city-mobile.webp 720w"
+      media="(min-width: 48rem)"
+      srcset="./assets/images/footer-city.webp 914w"
       sizes="100vw"
     >
     <img
       class="site-footer__image"
       src="./assets/images/footer-city.webp"
-      srcset="./assets/images/footer-city.webp 914w"
-      sizes="100vw"
       alt=""
       loading="lazy"
     >
@@ -415,13 +433,15 @@
   </div>
 
   <div class="site-footer__bottom">
-    <a class="site-footer__brand" href="./" aria-label="Heuristic home">Heuristic</a>
+    <a class="site-footer__brand" href="./" aria-label="Heuristic home">
+  <img class="site-footer__logo" src="./assets/images/logo_white.png" alt="Heuristic" width="100" height="20" loading="lazy">
+</a>
     <p class="site-footer__copyright">© 2026 All Rights Reserved</p>
-    <nav class="social-links" aria-label="Social media">
-      <a class="social-links__link" href="https://twitter.com/" aria-label="Heuristic on Twitter">Twitter</a>
-      <a class="social-links__link" href="https://www.instagram.com/" aria-label="Heuristic on Instagram">Instagram</a>
-      <a class="social-links__link" href="https://www.facebook.com/" aria-label="Heuristic on Facebook">Facebook</a>
-      <a class="social-links__link" href="https://www.linkedin.com/" aria-label="Heuristic on LinkedIn">Linkedin</a>
+  <nav class="social-links" aria-label="Social media">
+      <a class="social-links__link" href="https://twitter.com/" aria-label="Twitter"><img class="social-links__icon" src="./assets/images/Twitter.png" alt="" width="16" height="16" loading="lazy"></a>
+      <a class="social-links__link" href="https://instagram.com/" aria-label="Instagram"><img class="social-links__icon" src="./assets/images/Instagram.png" alt="" width="16" height="16" loading="lazy"></a>
+      <a class="social-links__link" href="https://facebook.com/" aria-label="Facebook"><img class="social-links__icon" src="./assets/images/Facebook.png" alt="" width="16" height="16" loading="lazy"></a>
+      <a class="social-links__link" href="https://linkedin.com/" aria-label="LinkedIn"><img class="social-links__icon" src="./assets/images/LinkedIn.png" alt="" width="16" height="16" loading="lazy"></a>
     </nav>
   </div>
 </footer>
