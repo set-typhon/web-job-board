@@ -140,6 +140,7 @@ export class ListView {
         try {
           await this.onToggleSave(jobId, nextState);
         } catch {
+  
           saveBtn.setAttribute('aria-pressed', String(prevState));
           saveBtn.setAttribute('aria-label', prevState ? 'Remove job from saved' : 'Save this job');
         }

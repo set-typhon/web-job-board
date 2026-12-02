@@ -40,7 +40,7 @@ export async function fetchStaticDbFallback() {
         return response.data;
       }
     } catch {
-     
+      // Перебираємо наступний відносний шлях
     }
   }
 
