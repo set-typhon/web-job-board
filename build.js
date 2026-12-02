@@ -16,6 +16,11 @@ if (fs.existsSync(publicDir)) {
   fs.cpSync(publicDir, distDir, { recursive: true });
 }
 
+const dbFile = path.join(__dirname, 'db.json');
+if (fs.existsSync(dbFile)) {
+  fs.copyFileSync(dbFile, path.join(distDir, 'db.json'));
+}
+
 async function build() {
   const homeHtml = await ejs.renderFile(path.join(__dirname, 'views/pages/home.ejs'), {
     featuredJobs: jobs.slice(0, 3),

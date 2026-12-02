@@ -1,4 +1,6 @@
 const API_BASE_URL = 'http://localhost:3001';
+const siteRoot = new URL('../../', import.meta.url).href;
+const dbFallbackUrl = `${siteRoot}db.json`;
 
 function createHttpClient() {
   if (!window.axios) {
@@ -29,7 +31,7 @@ function createHttpClient() {
 export const http = createHttpClient();
 
 export async function fetchStaticDbFallback() {
-  const candidates = ['./db.json', '../db.json', '/db.json'];
+  const candidates = [dbFallbackUrl, './db.json', '../db.json', '../../db.json'];
 
   for (const url of candidates) {
     try {
@@ -38,7 +40,7 @@ export async function fetchStaticDbFallback() {
         return response.data;
       }
     } catch {
-      // Перебираємо наступний відносний шлях
+     
     }
   }
 

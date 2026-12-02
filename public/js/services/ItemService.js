@@ -29,7 +29,7 @@ export class ItemService {
         return entry.data;
       }
     } catch {
-      // Ігноруємо помилки доступу до localStorage
+  
     }
 
     return null;
@@ -45,7 +45,7 @@ export class ItemService {
       store[key] = entry;
       localStorage.setItem(STORAGE_CACHE_KEY, JSON.stringify(store));
     } catch {
-      // Ігноруємо переповнення сховища
+    
     }
   }
 
@@ -71,7 +71,7 @@ export class ItemService {
       });
       localStorage.setItem(STORAGE_CACHE_KEY, JSON.stringify(store));
     } catch {
-      // Ігноруємо помилки сховища
+   
     }
   }
 
@@ -169,7 +169,7 @@ export class ItemService {
   }
 
   async toggleSaveJob(jobId, nextSavedState) {
-    // Оновлюємо локальний стан і відправляємо PATCH на json-server
+
     this.syncSavedIdsToLocal(jobId, nextSavedState);
 
     try {
@@ -179,7 +179,7 @@ export class ItemService {
       this.clearCache('jobs:');
       return response.data;
     } catch (error) {
-      // Якщо json-server запущений, але повернув помилку — прокидаємо її для відкату UI
+     
       if (!this.isFallbackMode) {
         this.syncSavedIdsToLocal(jobId, !nextSavedState);
         throw error;
@@ -195,17 +195,15 @@ export class ItemService {
       submittedAt: new Date().toISOString(),
     };
 
-    // Зберігаємо копію в localStorage (обов'язкова вимога)
     try {
       const raw = localStorage.getItem(APPLICATIONS_STORAGE_KEY);
       const list = raw ? JSON.parse(raw) : [];
       list.push(record);
       localStorage.setItem(APPLICATIONS_STORAGE_KEY, JSON.stringify(list));
     } catch {
-      // Ігноруємо помилки сховища
+
     }
 
-    // Відправляємо POST у json-server
     try {
       const response = await this.client.post('/applications', record);
       return response.data;

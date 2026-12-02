@@ -133,7 +133,6 @@ export class ListView {
       const prevState = saveBtn.getAttribute('aria-pressed') === 'true';
       const nextState = !prevState;
 
-      // Оптимістичне оновлення UI до відповіді сервера
       saveBtn.setAttribute('aria-pressed', String(nextState));
       saveBtn.setAttribute('aria-label', nextState ? 'Remove job from saved' : 'Save this job');
 
@@ -141,7 +140,7 @@ export class ListView {
         try {
           await this.onToggleSave(jobId, nextState);
         } catch {
-          // Відкат стану при помилці API
+  
           saveBtn.setAttribute('aria-pressed', String(prevState));
           saveBtn.setAttribute('aria-label', prevState ? 'Remove job from saved' : 'Save this job');
         }

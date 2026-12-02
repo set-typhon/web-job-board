@@ -4,14 +4,15 @@
   "private": true,
   "description": "Four-page responsive startup job board built with Express and EJS templates.",
   "main": "server.js",
-  "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js",
-    "api": "json-server --watch db.json --port 3001",
-    "sass:watch": "sass --watch src/scss/main.scss:public/css/main.css",
-    "build": "sass src/scss/main.scss:public/css/main.css --style=compressed && node build.js",
-    "lint": "eslint ."
-  },
+ "scripts": {
+  "start": "node server.js",
+  "dev": "node --watch server.js",
+  "api": "json-server --watch db.json --port 3001",
+  "sass:watch": "sass --watch src/scss/main.scss:public/css/main.css",
+  "build": "sass src/scss/main.scss:public/css/main.css --style=compressed && node build.js",
+  "deploy": "npm run build && gh-pages -d dist -r https://github.com/set-typhon/web-job-board.git",
+  "lint": "eslint ."
+},
   "engines": {
     "node": ">=18"
   },

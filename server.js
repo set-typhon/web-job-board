@@ -13,6 +13,10 @@ app.set('views', viewsPath);
 
 app.use(express.static(publicPath));
 
+app.get('/db.json', (req, res) => {
+  res.sendFile(path.join(__dirname, 'db.json'));
+});
+
 app.get('/', (req, res) => {
   res.render('pages/home', {
     featuredJobs: jobs.slice(0, 3),

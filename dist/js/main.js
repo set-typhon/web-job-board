@@ -477,7 +477,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   router.start();
 
-  // Ініціалізація поточної сторінки без хешу
   if (!window.location.hash && mainEl) {
     if (mainEl.querySelector('.jobs-layout')) {
       catalogController = new JobsCatalogController(mainEl, router);

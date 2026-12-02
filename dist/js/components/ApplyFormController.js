@@ -173,7 +173,6 @@ export class ApplyFormController {
       payload.jobId = this.jobId || payload.jobId;
       payload.jobTitle = this.jobTitle;
 
-      // Зберігаємо імена прикріплених файлів для JSON-серіалізації
       ['resume', 'coverLetter', 'codeSamples', 'workSamples'].forEach((fileKey) => {
         const fileObj = formData.get(fileKey);
         payload[fileKey] = fileObj && fileObj.name ? fileObj.name : '';
