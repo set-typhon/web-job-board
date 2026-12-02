@@ -3,8 +3,26 @@ import { ListView } from './components/ListView.js';
 import { Paginator } from './components/Paginator.js';
 import { HashRouter } from './router/HashRouter.js';
 import { ApplyFormController } from './components/ApplyFormController.js';
+import { initLanguageSwitcher, applyLanguage } from './utils/i18n.js';
 
 const itemService = new ItemService();
+const siteRoot = new URL('../', import.meta.url).href;
+const cleanSiteRoot = siteRoot.replace(/\/$/, '');
+
+function resolveAssetUrl(assetPath) {
+  if (!assetPath) return '';
+  if (/^(https?:)?\/\//.test(assetPath)) return assetPath;
+  return `${cleanSiteRoot}/${assetPath.replace(/^\.?\//, '')}`;
+}
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
 function showToast(message, isError = false) {
   let toast = document.getElementById('ui-toast');
@@ -27,6 +45,8 @@ function showToast(message, isError = false) {
 }
 
 function initGlobalControls() {
+  initLanguageSwitcher();
+
   const menuToggle = document.querySelector('[data-menu-toggle]');
   const primaryNav = document.querySelector('[data-primary-nav]');
   if (menuToggle && primaryNav) {
@@ -36,23 +56,25 @@ function initGlobalControls() {
       primaryNav.classList.toggle('is-open', !isExpanded);
     });
   }
+}
 
-  const filterToggle = document.getElementById('jobs-filters-toggle');
-  const filtersPanel = document.getElementById('jobs-filters');
-  if (filterToggle && filtersPanel) {
-    filterToggle.addEventListener('click', (event) => {
-      event.stopPropagation();
-      const isOpen = filtersPanel.classList.toggle('is-open');
-      filterToggle.setAttribute('aria-expanded', String(isOpen));
-    });
+function bindFiltersDropdown(rootEl = document) {
+  const filterToggle = rootEl.querySelector('#jobs-filters-toggle');
+  const filtersPanel = rootEl.querySelector('#jobs-filters');
+  if (!filterToggle || !filtersPanel) return;
 
-    document.addEventListener('click', (event) => {
-      if (!filtersPanel.contains(event.target) && !filterToggle.contains(event.target)) {
-        filtersPanel.classList.remove('is-open');
-        filterToggle.setAttribute('aria-expanded', 'false');
-      }
-    });
-  }
+  filterToggle.addEventListener('click', (event) => {
+    event.stopPropagation();
+    const isOpen = filtersPanel.classList.toggle('is-open');
+    filterToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!filtersPanel.contains(event.target) && !filterToggle.contains(event.target)) {
+      filtersPanel.classList.remove('is-open');
+      filterToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
 }
 
 class JobsCatalogController {
@@ -80,7 +102,10 @@ class JobsCatalogController {
     this.filterForm = this.root.querySelector('.filter-form');
     this.sortSelect = this.root.querySelector('#jobs-sort');
 
+    bindFiltersDropdown(this.root);
+
     this.listView = new ListView(this.listContainer, {
+      basePath: cleanSiteRoot,
       onToggleSave: async (jobId, nextState) => {
         try {
           await itemService.toggleSaveJob(jobId, nextState);
@@ -172,8 +197,8 @@ class JobsCatalogController {
         this.state.page = 1;
         this.applyStateAndRender();
 
-        const panel = document.getElementById('jobs-filters');
-        const toggle = document.getElementById('jobs-filters-toggle');
+        const panel = this.root.querySelector('#jobs-filters');
+        const toggle = this.root.querySelector('#jobs-filters-toggle');
         if (panel) panel.classList.remove('is-open');
         if (toggle) toggle.setAttribute('aria-expanded', 'false');
       });
@@ -278,11 +303,13 @@ class JobsCatalogController {
     if (filtered.length === 0) {
       this.listView.renderEmpty(() => this.resetFilters());
       if (this.paginationContainer) this.paginationContainer.innerHTML = '';
+      applyLanguage();
       return;
     }
 
     const pageSlice = this.paginator.paginate(filtered, this.state.page);
     this.listView.render(pageSlice);
+    applyLanguage();
   }
 
   async init(initialParams) {
@@ -297,6 +324,61 @@ class JobsCatalogController {
       this.listView.renderError(error.message, () => this.init(initialParams));
     }
   }
+}
+
+function renderCompanyCardMarkup(company) {
+  if (!company) return '';
+
+  const logoSrc = escapeHtml(resolveAssetUrl(company.logo));
+  const name = escapeHtml(company.name);
+
+  return `
+    <article class="company-card">
+      <header class="company-card__header">
+        ${company.logo ? `<img class="company-card__logo" src="${logoSrc}" alt="${name} logo" loading="lazy">` : ''}
+        <h2 class="company-card__name">${name}</h2>
+      </header>
+
+      ${company.description ? `<p class="company-card__description">${escapeHtml(company.description)}</p>` : ''}
+
+      <dl class="company-card__facts">
+        ${company.founded ? `
+          <div class="company-card__fact">
+            <dt data-i18n="company.founded">Founded</dt>
+            <dd>${escapeHtml(company.founded)}</dd>
+          </div>
+        ` : ''}
+        ${company.size ? `
+          <div class="company-card__fact">
+            <dt data-i18n="company.size">Company size</dt>
+            <dd>${escapeHtml(company.size)}</dd>
+          </div>
+        ` : ''}
+        ${company.industry ? `
+          <div class="company-card__fact">
+            <dt data-i18n="company.industry">Industry</dt>
+            <dd>${escapeHtml(company.industry)}</dd>
+          </div>
+        ` : ''}
+      </dl>
+
+      ${Array.isArray(company.tags) && company.tags.length > 0 ? `
+        <ul class="company-card__tags" aria-label="Company categories">
+          ${company.tags.map((tag) => `<li class="company-card__tag">${escapeHtml(tag)}</li>`).join('')}
+        </ul>
+      ` : ''}
+
+      ${company.website ? `
+        <a
+          class="company-card__profile-link"
+          href="${escapeHtml(company.website)}"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="company.viewProfile"
+        >View company profile</a>
+      ` : ''}
+    </article>
+  `;
 }
 
 async function renderJobDetailsView(mainContainer, jobId) {
@@ -315,67 +397,70 @@ async function renderJobDetailsView(mainContainer, jobId) {
       itemService.getCompanies(),
     ]);
     const company = companies.find((c) => c.name === job.company?.name);
+    const applyHref = `${cleanSiteRoot}/apply/${encodeURIComponent(job.id)}`;
 
     mainContainer.innerHTML = `
       <div class="job-details-page">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
           <ol class="breadcrumbs__list">
-            <li class="breadcrumbs__item"><a href="#/list">Jobs</a></li>
-            <li class="breadcrumbs__item"><a href="#/list?role=${encodeURIComponent(job.department || 'Engineering')}">${job.department || 'Engineering'}</a></li>
-            <li class="breadcrumbs__item" aria-current="page">${job.title}</li>
+            <li class="breadcrumbs__item"><a href="#/list" data-i18n="navigation.jobs">Jobs</a></li>
+            <li class="breadcrumbs__item"><a href="#/list?role=${encodeURIComponent(job.department || 'Engineering')}">${escapeHtml(job.department || 'Engineering')}</a></li>
+            <li class="breadcrumbs__item" aria-current="page">${escapeHtml(job.title)}</li>
           </ol>
         </nav>
 
         <div class="job-details-layout">
           <article class="job-details">
             <header class="job-details__header">
-              <img class="job-details__company-logo" src="${job.company?.logo || ''}" alt="${job.company?.name || ''} logo">
+              <img class="job-details__company-logo" src="${escapeHtml(resolveAssetUrl(job.company?.logo))}" alt="${escapeHtml(job.company?.name || '')} logo">
               <div class="job-details__heading">
-                <h1 class="job-details__title">${job.title}</h1>
+                <h1 class="job-details__title">${escapeHtml(job.title)}</h1>
                 <p class="job-details__meta">
-                  <span>${job.company?.name || ''}</span>
+                  <span>${escapeHtml(job.company?.name || '')}</span>
                   <span aria-hidden="true">•</span>
-                  <span>${job.location}</span>
+                  <span>${escapeHtml(job.location)}</span>
                   <span aria-hidden="true">•</span>
-                  <span>${job.employmentType}</span>
+                  <span>${escapeHtml(job.employmentType)}</span>
                 </p>
               </div>
             </header>
 
             <section class="job-details__section">
-              <p class="job-details__description">${job.description}</p>
+              <p class="job-details__description">${escapeHtml(job.description)}</p>
             </section>
 
             <section class="job-details__section">
-              <h2 class="job-details__section-title">Responsibilities</h2>
+              <h2 class="job-details__section-title" data-i18n="jobDetails.responsibilities">Responsibilities</h2>
               <ul class="job-details__list">
-                ${(job.responsibilities || []).map((item) => `<li>${item}</li>`).join('')}
+                ${(job.responsibilities || []).map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
               </ul>
             </section>
 
             <section class="job-details__section">
-              <h2 class="job-details__section-title">Qualifications</h2>
+              <h2 class="job-details__section-title" data-i18n="jobDetails.qualifications">Qualifications</h2>
               <ul class="job-details__list">
-                ${(job.qualifications || []).map((item) => `<li>${item}</li>`).join('')}
+                ${(job.qualifications || []).map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
               </ul>
             </section>
 
             <section class="job-overview">
               <table class="job-overview__table">
                 <tbody>
-                  <tr><th scope="row">Location</th><td>${job.location}</td></tr>
-                  <tr><th scope="row">Job type</th><td>${job.employmentType}</td></tr>
-                  <tr><th scope="row">Workplace</th><td>${job.workplace || ''}</td></tr>
-                  <tr><th scope="row">Salary</th><td>${job.salary || ''}</td></tr>
-                  <tr><th scope="row">Date posted</th><td>${job.datePosted || ''}</td></tr>
+                  <tr><th scope="row">Location</th><td>${escapeHtml(job.location)}</td></tr>
+                  <tr><th scope="row">Job type</th><td>${escapeHtml(job.employmentType)}</td></tr>
+                  <tr><th scope="row">Workplace</th><td>${escapeHtml(job.workplace || '')}</td></tr>
+                  <tr><th scope="row">Salary</th><td>${escapeHtml(job.salary || '')}</td></tr>
+                  <tr><th scope="row">Date posted</th><td>${escapeHtml(job.datePosted || '')}</td></tr>
                 </tbody>
               </table>
             </section>
+
+            <a class="job-details__apply" href="${applyHref}" data-i18n="jobDetails.apply">Apply for this job</a>
           </article>
 
           <aside class="job-details-sidebar" aria-label="Company and application actions">
             <div class="job-details-sidebar__actions">
-              <a class="job-details-sidebar__apply" href="#/apply/${encodeURIComponent(job.id)}">Apply for this job</a>
+              <a class="job-details-sidebar__apply" href="${applyHref}" data-i18n="jobDetails.apply">Apply for this job</a>
               <button
                 class="job-details-sidebar__save"
                 type="button"
@@ -385,26 +470,13 @@ async function renderJobDetailsView(mainContainer, jobId) {
               >${job.isSaved ? 'Saved' : 'Save'}</button>
             </div>
 
-            ${company ? `
-              <section class="company-card">
-                <header class="company-card__header">
-                  <img class="company-card__logo" src="${company.logo}" alt="${company.name} logo">
-                  <div>
-                    <h3>${company.name}</h3>
-                    <p>${company.industry}</p>
-                  </div>
-                </header>
-                <p class="company-card__description">${company.description}</p>
-                <dl class="company-card__facts">
-                  <div class="company-card__fact"><dt>Founded</dt><dd>${company.founded}</dd></div>
-                  <div class="company-card__fact"><dt>Company size</dt><dd>${company.size}</dd></div>
-                </dl>
-              </section>
-            ` : ''}
+            ${renderCompanyCardMarkup(company)}
           </aside>
         </div>
       </div>
     `;
+
+    applyLanguage();
 
     const saveBtn = mainContainer.querySelector('[data-detail-save]');
     if (saveBtn) {
@@ -427,7 +499,7 @@ async function renderJobDetailsView(mainContainer, jobId) {
     mainContainer.innerHTML = `
       <div class="job-details-page">
         <div class="ui-state ui-state--error" role="alert">
-          <p class="ui-state__text">${error.message}</p>
+          <p class="ui-state__text">${escapeHtml(error.message)}</p>
           <a class="job-card__apply" href="#/list">Back to jobs</a>
         </div>
       </div>
@@ -435,19 +507,110 @@ async function renderJobDetailsView(mainContainer, jobId) {
   }
 }
 
+function initHomePage(mainEl) {
+  const homeListEl = mainEl.querySelector('.home-featured-jobs .job-list');
+  if (homeListEl) {
+    const homeListView = new ListView(homeListEl, {
+      basePath: cleanSiteRoot,
+      onToggleSave: async (jobId, nextState) => {
+        try {
+          await itemService.toggleSaveJob(jobId, nextState);
+          showToast(nextState ? 'Job saved to favorites.' : 'Removed from saved jobs.');
+        } catch (err) {
+          showToast('Failed to update saved state.', true);
+          throw err;
+        }
+      },
+    });
+    homeListView.renderLoading('Loading featured jobs...');
+    itemService.getJobs()
+      .then((jobs) => {
+        homeListView.render(jobs.filter((j) => j.isFeatured).slice(0, 4));
+        applyLanguage();
+      })
+      .catch((err) => homeListView.renderError(err.message));
+  }
+
+  const homeSearch = mainEl.querySelector('.home-search-section .job-search');
+  if (homeSearch) {
+    homeSearch.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const fd = new FormData(homeSearch);
+      const query = new URLSearchParams();
+      for (const [k, v] of fd.entries()) {
+        if (v) query.set(k, String(v));
+      }
+      window.location.href = `${cleanSiteRoot}/jobs#/list?${query.toString()}`;
+    });
+  }
+}
+
+function initStaticJobDetailsSave(mainEl) {
+  const saveBtn = mainEl.querySelector('.job-details-sidebar__save[data-favorite-toggle]');
+  if (!saveBtn) return;
+
+  const pathParts = window.location.pathname.replace(/\/$/, '').split('/');
+  const jobId = decodeURIComponent(pathParts[pathParts.length - 1] || '');
+  if (!jobId) return;
+
+  const savedIds = itemService.getSavedIdsFromLocal();
+  if (savedIds.includes(jobId)) {
+    saveBtn.setAttribute('aria-pressed', 'true');
+    saveBtn.textContent = 'Saved';
+  }
+
+  saveBtn.addEventListener('click', async () => {
+    const prev = saveBtn.getAttribute('aria-pressed') === 'true';
+    const next = !prev;
+    saveBtn.setAttribute('aria-pressed', String(next));
+    saveBtn.textContent = next ? 'Saved' : 'Save';
+    try {
+      await itemService.toggleSaveJob(jobId, next);
+      showToast(next ? 'Job saved to favorites.' : 'Removed from saved jobs.');
+    } catch {
+      saveBtn.setAttribute('aria-pressed', String(prev));
+      saveBtn.textContent = prev ? 'Saved' : 'Save';
+      showToast('Failed to update saved state.', true);
+    }
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initGlobalControls();
 
   const mainEl = document.getElementById('main-content');
+  if (!mainEl) return;
+
+  const initialMainHtml = mainEl.innerHTML;
+  const isJobsPage = document.body.classList.contains('page--jobs');
+  const isHomePage = document.body.classList.contains('page--home');
   let catalogController = null;
 
   const router = new HashRouter(async ({ path, params }) => {
-    if (!mainEl) return;
+    if (!path || path === '/') {
+      if (isJobsPage && !mainEl.querySelector('.jobs-layout')) {
+        mainEl.innerHTML = initialMainHtml;
+        catalogController = new JobsCatalogController(mainEl, router);
+        await catalogController.init(new URLSearchParams(window.location.search));
+      } else if (isHomePage && !mainEl.querySelector('.home-featured-jobs')) {
+        mainEl.innerHTML = initialMainHtml;
+        initHomePage(mainEl);
+      } else if (!isJobsPage && !isHomePage) {
+        mainEl.innerHTML = initialMainHtml;
+        initStaticJobDetailsSave(mainEl);
+      }
+      applyLanguage();
+      return;
+    }
 
     if (path === '/list' || path === '/jobs') {
-      if (!mainEl.querySelector('.jobs-layout')) {
-        window.location.href = `jobs.html#${path}${params.toString() ? `?${params.toString()}` : ''}`;
+      if (!isJobsPage) {
+        window.location.href = `${cleanSiteRoot}/jobs#${path}${params.toString() ? `?${params.toString()}` : ''}`;
         return;
+      }
+      if (!mainEl.querySelector('.jobs-layout')) {
+        mainEl.innerHTML = initialMainHtml;
+        catalogController = null;
       }
       if (!catalogController) {
         catalogController = new JobsCatalogController(mainEl, router);
@@ -470,44 +633,28 @@ document.addEventListener('DOMContentLoaded', () => {
     if (path.startsWith('/apply/')) {
       const id = decodeURIComponent(path.split('/')[2] || '');
       if (id && !mainEl.querySelector('.application-form')) {
-        window.location.href = `apply.html?id=${encodeURIComponent(id)}`;
+        window.location.href = `${cleanSiteRoot}/apply/${encodeURIComponent(id)}`;
       }
     }
   });
 
   router.start();
 
-  if (!window.location.hash && mainEl) {
-    if (mainEl.querySelector('.jobs-layout')) {
+  if (mainEl.querySelector('.application-form')) {
+    const form = mainEl.querySelector('.application-form');
+    const pathParts = window.location.pathname.replace(/\/$/, '').split('/');
+    const urlJobId = decodeURIComponent(pathParts[pathParts.length - 1] || '');
+    const jobId = form.querySelector('[name="jobId"]')?.value || urlJobId || 'job-001';
+    const jobTitle = mainEl.querySelector('.apply-page__job-title')?.textContent || '';
+    new ApplyFormController(form, itemService, { jobId, jobTitle });
+  } else if (!window.location.hash) {
+    if (isJobsPage) {
       catalogController = new JobsCatalogController(mainEl, router);
       catalogController.init(new URLSearchParams(window.location.search));
-    } else if (mainEl.querySelector('.home-featured-jobs .job-list')) {
-      const homeListEl = mainEl.querySelector('.home-featured-jobs .job-list');
-      const homeListView = new ListView(homeListEl, {
-        onToggleSave: (jobId, nextState) => itemService.toggleSaveJob(jobId, nextState),
-      });
-      homeListView.renderLoading('Loading featured jobs...');
-      itemService.getJobs()
-        .then((jobs) => homeListView.render(jobs.filter((j) => j.isFeatured).slice(0, 4)))
-        .catch((err) => homeListView.renderError(err.message));
-
-      const homeSearch = mainEl.querySelector('.home-search-section .job-search');
-      if (homeSearch) {
-        homeSearch.addEventListener('submit', (event) => {
-          event.preventDefault();
-          const fd = new FormData(homeSearch);
-          const query = new URLSearchParams();
-          for (const [k, v] of fd.entries()) {
-            if (v) query.set(k, String(v));
-          }
-          window.location.href = `jobs.html#/list?${query.toString()}`;
-        });
-      }
-    } else if (mainEl.querySelector('.application-form')) {
-      const form = mainEl.querySelector('.application-form');
-      const jobId = form.querySelector('[name="jobId"]')?.value || new URLSearchParams(window.location.search).get('id') || 'job-001';
-      const jobTitle = mainEl.querySelector('.apply-page__job-title')?.textContent || '';
-      new ApplyFormController(form, itemService, { jobId, jobTitle });
+    } else if (isHomePage) {
+      initHomePage(mainEl);
+    } else {
+      initStaticJobDetailsSave(mainEl);
     }
   }
 });

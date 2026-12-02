@@ -29,7 +29,7 @@ export class ItemService {
         return entry.data;
       }
     } catch {
-  
+      // Ignore storage access errors
     }
 
     return null;
@@ -45,7 +45,7 @@ export class ItemService {
       store[key] = entry;
       localStorage.setItem(STORAGE_CACHE_KEY, JSON.stringify(store));
     } catch {
-    
+      // Ignore storage quota errors
     }
   }
 
@@ -71,7 +71,7 @@ export class ItemService {
       });
       localStorage.setItem(STORAGE_CACHE_KEY, JSON.stringify(store));
     } catch {
-   
+      // Ignore storage errors
     }
   }
 
@@ -169,21 +169,21 @@ export class ItemService {
   }
 
   async toggleSaveJob(jobId, nextSavedState) {
-
     this.syncSavedIdsToLocal(jobId, nextSavedState);
 
     try {
       const response = await this.client.patch(`/jobs/${encodeURIComponent(jobId)}`, {
         isSaved: nextSavedState,
       });
+      this.isFallbackMode = false;
       this.clearCache('jobs:');
       return response.data;
     } catch (error) {
-     
-      if (!this.isFallbackMode) {
+      if (error.message.startsWith('API error')) {
         this.syncSavedIdsToLocal(jobId, !nextSavedState);
         throw error;
       }
+      this.isFallbackMode = true;
       this.clearCache('jobs:');
       return { id: jobId, isSaved: nextSavedState };
     }
@@ -201,16 +201,18 @@ export class ItemService {
       list.push(record);
       localStorage.setItem(APPLICATIONS_STORAGE_KEY, JSON.stringify(list));
     } catch {
-
+      // Ignore storage errors
     }
 
     try {
       const response = await this.client.post('/applications', record);
+      this.isFallbackMode = false;
       return response.data;
     } catch (error) {
-      if (!this.isFallbackMode) {
+      if (error.message.startsWith('API error')) {
         throw error;
       }
+      this.isFallbackMode = true;
       return { ...record, id: `local-${Date.now()}` };
     }
   }
