@@ -1,0 +1,222 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/functions' as *;
+@use '../abstracts/mixins' as *;
+
+.home-hero {
+  position: relative;
+  min-height: rem(320);
+  @include flex(column, center, stretch);
+  background-color: $color-bg;
+  overflow: hidden;
+
+  @include respond-up('desktop') {
+    min-height: rem(420);
+  }
+
+  &__picture {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.5;
+    pointer-events: none;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    @include make-container();
+    @include grid(1, rem(18));
+    padding-block: rem(36);
+    text-align: center;
+
+    @include respond-up('tablet') {
+      padding-block: rem(56);
+    }
+
+    @include respond-up('desktop') {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: rem(40);
+      padding-block: rem(80);
+      text-align: left;
+    }
+  }
+
+  &__title {
+    font-size: rem(24);
+    line-height: 1.25;
+    color: $color-text;
+    margin-bottom: rem(8);
+
+    @include respond-up('tablet') {
+      font-size: rem(36);
+    }
+
+    @include respond-up('desktop') {
+      font-size: rem(48);
+      line-height: 1.15;
+      margin-bottom: 0;
+    }
+  }
+
+  .home-hero__line {
+    display: inline;
+
+    @include respond-up('desktop') {
+      display: block;
+    }
+  }
+
+  .home-hero__brand {
+    display: block;
+    font-size: rem(30);
+    margin-top: rem(4);
+
+    @include respond-up('tablet') {
+      font-size: rem(42);
+    }
+
+    @include respond-up('desktop') {
+      font-size: rem(56);
+      margin-left: rem(0);
+    }
+  }
+
+  &__description {
+    font-size: rem(13);
+    line-height: 1.6;
+    color: $color-text;
+
+    @include respond-up('desktop') {
+      font-size: rem(14);
+      line-height: 1.65;
+    }
+  }
+}
+
+.home-search-section {
+  padding-block: rem(36);
+  background-color: $color-primary;
+  text-align: center;
+
+  @include respond-up('desktop') {
+    padding-block: rem(64);
+  }
+
+  &__intro,
+  .job-search {
+    @include make-container();
+  }
+
+  &__title {
+    color: $color-text;
+    margin-bottom: rem(6);
+  }
+
+  &__subtitle {
+    color: $color-text;
+    margin-bottom: rem(24);
+    font-size: rem(14);
+
+    @include respond-up('desktop') {
+      margin-bottom: rem(32);
+      font-size: rem(16);
+    }
+  }
+}
+
+.home-categories,
+.home-featured-jobs,
+.home-investors,
+.home-benefits {
+  @include make-container();
+  padding-top: rem(56);
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: rem(32);
+}
+
+.category-grid {
+  @include grid(1, rem(16));
+
+  @include respond-up('tablet') {
+    @include grid(2, rem(20));
+  }
+
+  @include respond-up('desktop') {
+    @include grid(3, rem(24));
+  }
+}
+
+.job-list {
+  @include flex(column, flex-start, stretch, rem(14));
+}
+
+.home-investors {
+  @include grid(1, rem(28));
+  align-items: center;
+
+  @include respond-up('desktop') {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: rem(48);
+  }
+
+  &__title {
+    text-align: center;
+
+    @include respond-up('desktop') {
+      text-align: left;
+    }
+  }
+
+  &__description {
+    margin-top: rem(14);
+    margin-bottom: rem(22);
+    font-size: rem(13);
+    color: $color-text-muted;
+    line-height: 1.65;
+
+    @include respond-up('desktop') {
+      font-size: rem(14);
+    }
+  }
+
+  &__link {
+    @extend %btn-primary;
+    width: 100%;
+    padding: rem(12) rem(28);
+    font-size: rem(15);
+
+    @include respond-up('tablet') {
+      min-width: rem(190);
+    }
+  }
+
+  &__visual {
+    display: none;
+
+    @include respond-up('desktop') {
+      display: block;
+      background-color: $color-investor-bg;
+      padding: rem(24);
+      border-radius: $radius-md;
+    }
+  }
+}
+
+.benefit-grid {
+  @include grid(1, rem(24));
+
+  @include respond-up('tablet') {
+    @include grid(3, rem(24));
+  }
+}
